@@ -27,4 +27,13 @@ do
   rm $zippath
 done < "$input"
 
-if [ "$RELOAD_NGINX" ]; then /etc/init.d/nginx reload; fi
+if [ "$RELOAD_NGINX" ]; then
+  if systemctl reload nginx 2>/dev/null; then
+    echo "nginx reloaded via systemctl"
+  elif nginx -s reload; then
+    echo "nginx reloaded via nginx -s reload"
+  else
+    echo "ERROR: nginx reload failed, new certificates are NOT live" >&2
+    exit 1
+  fi
+fi
