@@ -13,18 +13,13 @@ case $i in
 esac
 done
 
+. "$DIR/lib.sh"
+
 input="$DIR/SSL_URLS"
 while IFS= read -r val
 do
-  filename=$(basename "$val")
-  zippath="$DIR/$filename"
-  wget --no-check-certificate $val -P $DIR
-  unzip -o $zippath -d $DIR
-  if [ -d "$DIR/live" ]; then
-      cp -a "$DIR/live/." "$DIR/"
-      rm -rf "$DIR/live"
-  fi
-  rm $zippath
+  [ -n "$val" ] || continue
+  fetch "$val"
 done < "$input"
 
 if [ "$RELOAD_NGINX" ]; then

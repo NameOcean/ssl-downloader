@@ -1,24 +1,28 @@
-### How to download NameOcean's free ssl certificate?
+### Download your NameOcean SSL certificate
 
-You can download ssl from commandline by using download.sh command.
+NameOcean issues free wildcard certificates for domains on its nameservers and renews them
+automatically. The certificate zips are private: download them with an API key that has the
+`ssl:read` scope (Dashboard → API).
 
-`$> /path/to/ssl-downloader/download.sh https://nameocean.s3.amazonaws.com/.../mywebsite.com.zip`
+Put the key in `API_KEY` next to these scripts (or in `NAMEOCEAN_API_KEY`), then:
 
-### Downloading multiple ssl certificates
+`$> /path/to/ssl-downloader/download.sh https://nameocean.net/api/v1/ssl/example.com/certificate.zip`
 
-Create a file named SSL_URLS (/path/to/ssl-downloader/SSL_URLS). Add ssl urls to file SSL_URLS as one url per line. Then run the command:
+The files land in `/path/to/ssl-downloader/example.com/` (`fullchain.pem`, `privkey.pem`, ...).
+
+### Several certificates
+
+Write one URL per line into `SSL_URLS` next to the scripts, then run:
 
 `$> /path/to/ssl-downloader/download_multiple.sh`
 
-You can pass --reload-nginx argument to reload nginx after downloading ssl files.
+`--reload-nginx` reloads nginx afterwards. Run it from cron (certificates are renewed 28 days
+before they expire), for example weekly.
+
+NameOcean's own servers (Proxmox hosts, neo, neo2, dns4, backup1) use
+`https://nameocean.net/api/v2/certs/zip/<domain>.zip` without a key: the site knows them by
+their address.
 
 ### Dependencies
 
-unzip and wget
-
-On Ubuntu:
-`$> apt install unzip wget`
-
-### About NameOcean
-
-[NameOcean](https://nameocean.net) provides [free wildcard ssl certificates](https://nameocean.net/ssl/) with every domain name. Certificates are valid for 90 days but automatically renewed. You can download certificates from NameOcean's dashboard or you can use this simple script to download certificates automatically to your server.
+`wget` and `unzip` (Debian/Ubuntu: `apt install wget unzip`).

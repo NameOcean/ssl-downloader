@@ -3,3 +3,4 @@ SSL_URLS
 **/
 fabfile.py
 push
+API_KEY
