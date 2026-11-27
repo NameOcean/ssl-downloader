@@ -1,6 +1,6 @@
 ### Download your NameOcean SSL certificate
 
-NameOcean issues free wildcard certificates for domains on its nameservers and renews them
+[NameOcean](https://nameocean.net/ssl/) issues free wildcard certificates for domains on its nameservers and renews them
 automatically. The certificate zips are private: download them with an API key that has the
 `ssl:read` scope (Dashboard → API).
 
