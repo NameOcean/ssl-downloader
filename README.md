@@ -26,3 +26,7 @@ their address.
 ### Dependencies
 
 `wget` and `unzip` (Debian/Ubuntu: `apt install wget unzip`).
+
+## License
+
+MIT, see [LICENSE](LICENSE).
